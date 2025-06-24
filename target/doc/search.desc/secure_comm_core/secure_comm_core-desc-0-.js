@@ -1,0 +1,1 @@
+searchState.loadedDescShard("secure_comm_core", 0, "cbindgen:type=“typedef void (*…\ncbindgen:type=“typedef void (*…\ncbindgen:type=“typedef void (*SC_ErrorCallback)(void *…\nReturns the argument unchanged.\nReturns the argument unchanged.\nCalls <code>U::from(self)</code>.\nCalls <code>U::from(self)</code>.")

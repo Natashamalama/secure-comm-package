@@ -1,0 +1,10 @@
+# Doxyfile for SecureComm C API documentation
+PROJECT_NAME           = SecureComm C API
+OUTPUT_DIRECTORY       = ../../docs/capi
+INPUT                  = secure_comm.h secure_comm_core.h
+FILE_PATTERNS          = *.h
+RECURSIVE              = NO
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+EXTRACT_ALL            = YES
+QUIET                  = YES

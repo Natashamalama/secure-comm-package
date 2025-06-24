@@ -1,0 +1,83 @@
+cmake_minimum_required(VERSION 3.16)
+project(SecureCommPackage LANGUAGES C CXX)
+
+# Find Rust compiler and cargo
+find_program(RUSTC_EXECUTABLE rustc
+    PATHS ENV PATH
+    REQUIRED
+)
+message(STATUS "Found rustc: ${RUSTC_EXECUTABLE}")
+
+find_program(CARGO_EXECUTABLE cargo
+    PATHS ENV PATH
+    REQUIRED
+)
+message(STATUS "Found cargo: ${CARGO_EXECUTABLE}")
+
+# Define variables for Rust library
+set(RUST_CORE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/core)
+set(CARGO_BUILD_TRIPLET "x86_64-pc-windows-msvc")
+set(RUST_LIB_NAME secure_comm_core)
+set(RUST_CORE_TARGET_DIR ${CMAKE_CURRENT_SOURCE_DIR}/core/target)
+set(RUST_LIB_FILE ${RUST_CORE_TARGET_DIR}/${CARGO_BUILD_TRIPLET}/release/${RUST_LIB_NAME}.dll)
+set(RUST_LIB_IMP_LOCATION ${CMAKE_CURRENT_BINARY_DIR}/rust_lib/${RUST_LIB_NAME}.lib)
+set(RUST_HEADER_FILE ${CMAKE_CURRENT_SOURCE_DIR}/capi/include/secure_comm_core.h)
+
+# Create necessary directories
+file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/rust_lib)
+file(MAKE_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/capi/include)
+
+# Build Rust library and generate header
+add_custom_command(
+    OUTPUT
+        ${RUST_LIB_FILE}
+        ${RUST_HEADER_FILE}
+    COMMAND ${CMAKE_COMMAND} -E chdir ${CMAKE_CURRENT_SOURCE_DIR}/core ${CARGO_EXECUTABLE} build --target ${CARGO_BUILD_TRIPLET} --release
+    DEPENDS
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/Cargo.toml
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/src/lib.rs
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/build.rs
+    COMMENT "Building Rust core library and generating header"
+)
+
+# Generate import library
+add_custom_command(
+    OUTPUT
+        ${RUST_LIB_IMP_LOCATION}
+    COMMAND lib /def /export:secure_comm_core_version /OUT:"${RUST_LIB_IMP_LOCATION}" /MACHINE:X64 "${RUST_LIB_FILE}"
+    DEPENDS
+        ${RUST_LIB_FILE}
+    COMMENT "Generating Rust import library"
+)
+
+# Core Rust library target
+add_custom_target(core_rust_library ALL
+    DEPENDS
+        ${RUST_LIB_FILE}
+        ${RUST_HEADER_FILE}
+        ${RUST_LIB_IMP_LOCATION}
+)
+
+# Create imported target for Rust DLL
+add_library(secure_comm_core_dll SHARED IMPORTED GLOBAL)
+set_target_properties(secure_comm_core_dll PROPERTIES
+    IMPORTED_LOCATION "${RUST_LIB_FILE}"
+    IMPORTED_IMPLIB "${RUST_LIB_IMP_LOCATION}"
+)
+add_dependencies(secure_comm_core_dll core_rust_library)
+
+# C API library
+set(CAPI_LIB_NAME secure_comm_capi)
+set(CAPI_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/capi/src/capi.cpp
+)
+add_library(${CAPI_LIB_NAME} SHARED ${CAPI_SOURCES})
+target_include_directories(${CAPI_LIB_NAME} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/capi/include)
+add_dependencies(${CAPI_LIB_NAME} core_rust_library)
+target_link_libraries(${CAPI_LIB_NAME} PUBLIC secure_comm_core_dll)
+
+# Optional OpenSSL support
+find_package(OpenSSL CONFIG)
+if(OpenSSL_FOUND)
+    target_link_libraries(${CAPI_LIB_NAME} PUBLIC OpenSSL::SSL OpenSSL::Crypto)
+endif()

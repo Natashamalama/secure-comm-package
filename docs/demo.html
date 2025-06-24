@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SecureComm Demo & Overview</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mini.css/3.0.1/mini-default.min.css">
+  <style>pre{background:#f4f4f4;padding:1em;overflow-x:auto;}</style>
+</head>
+<body>
+  <header>
+    <h1>SecureComm: Cross-Language Secure Communication</h1>
+    <p>A Rust-based cryptographic package with C, Node.js, Python, and C# bindings</p>
+  </header>
+  <main>
+    <section>
+      <h2>Project Overview</h2>
+      <p>SecureComm provides secure session management, key exchange, and authenticated encryption for modern applications. It is designed for easy integration across multiple languages and platforms.</p>
+    </section>
+    <section>
+      <h2>Quick Start Demo</h2>
+      <h3>Node.js Example</h3>
+      <pre><code>const { SecureSession } = require('secure_comm_node');
+const sess = new SecureSession();
+const pubkey = sess.getPublicKey();
+// ... exchange keys ...
+sess.computeSharedSecret(peerPubkey);
+const { ciphertext, nonce } = sess.encrypt(Buffer.from('hello world'));
+const plaintext = sess.decrypt(ciphertext, nonce);
+</code></pre>
+      <h3>Python Example</h3>
+      <pre><code>from secure_comm import SecureSession
+sess = SecureSession()
+pubkey = sess.get_public_key()
+# ... exchange keys ...
+sess.compute_shared_secret(peer_pubkey)
+ciphertext, nonce = sess.encrypt(b"hello world")
+plaintext = sess.decrypt(ciphertext, nonce)
+</code></pre>
+      <h3>C# Example</h3>
+      <pre><code>using SecureComm;
+var sess = new SecureSession();
+byte[] pubkey = sess.GetPublicKey();
+// ... exchange keys ...
+sess.ComputeSharedSecret(peerPubkey);
+(byte[] ciphertext, byte[] nonce) = sess.Encrypt(Encoding.UTF8.GetBytes("hello world"));
+byte[] plaintext = sess.Decrypt(ciphertext, nonce);
+</code></pre>
+    </section>
+    <section>
+      <h2>API Documentation</h2>
+      <ul>
+        <li><a href="./capi/index.html">C API (Doxygen)</a></li>
+        <li><a href="./rust/index.html">Rust Core (cargo doc)</a></li>
+        <li><a href="../bindings/nodejs/index.dox.js">Node.js JSDoc</a></li>
+        <li><a href="../bindings/python/README.md">Python API</a></li>
+        <li><a href="../bindings/csharp/README.md">C# API</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Interoperability</h2>
+      <p>Keys and ciphertexts are compatible across all bindings. You can exchange messages between Node.js, Python, and C# seamlessly.</p>
+    </section>
+    <section>
+      <h2>Performance</h2>
+      <p>Run the example apps in each binding to benchmark encryption/decryption throughput and latency.</p>
+    </section>
+    <footer>
+      <p>See <a href="../README.md">README.md</a> and <a href="./TUTORIAL.md">TUTORIAL.md</a> for more details.</p>
+    </footer>
+  </main>
+</body>
+</html>

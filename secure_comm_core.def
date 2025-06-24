@@ -1,0 +1,17 @@
+; This file defines the symbols to be exported from the secure_comm_core.dll
+LIBRARY secure_comm_core
+EXPORTS
+    TestAdd_Core
+    GetVersion_Core
+    Initialize_Core
+    Deinitialize_Core
+    CreateSession_Core
+    DestroySession_Core
+    GetPublicKey_Core
+    ComputeSharedSecret_Core
+    Encrypt_Core
+    Decrypt_Core
+    FreeBytes_Core
+    Encrypt_Core_Async
+    Decrypt_Core_Async
+    ComputeSharedSecret_Core_Async

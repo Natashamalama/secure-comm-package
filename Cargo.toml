@@ -1,0 +1,29 @@
+# This is the root Cargo.toml file for the secure_comm_package workspace.
+# It defines the workspace and includes the member crates.
+
+[workspace]
+# Define the members of the workspace.
+# List the paths to the directories containing the Cargo.toml files
+# for each crate in your workspace.
+members = [
+    "core",
+    # Add other crates here as you create them, e.g.:
+    # "bindings/python",
+    # "bindings/nodejs",
+    # "bindings/csharp",
+]
+
+# Explicitly set the workspace resolver version to match edition 2021
+# This addresses the Cargo warning about the resolver version.
+resolver = "2"
+
+# Optional: Define workspace-wide dependencies or settings here if needed later.
+# [workspace.dependencies]
+# some_dependency = "1.0"
+
+# Optional: Define workspace-wide package metadata if this workspace
+# were also a package itself (less common for a pure library workspace).
+# [package]
+# name = "secure_comm_package_workspace"
+# version = "0.1.0"
+# edition = "2021"

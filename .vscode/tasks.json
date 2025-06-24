@@ -1,0 +1,11 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "shell",
+			"label": "Copy DLLs to Node.js expected locations",
+			"command": "copy /Y build\\Release\\secure_comm_capi.dll bindings\\nodejs\\examples\\secure_comm_capi.dll && copy /Y build\\Release\\secure_comm_core.dll bindings\\nodejs\\examples\\secure_comm_core.dll && copy /Y build\\Release\\secure_comm_capi.dll . && copy /Y build\\Release\\secure_comm_core.dll .",
+			"group": "build"
+		}
+	]
+}

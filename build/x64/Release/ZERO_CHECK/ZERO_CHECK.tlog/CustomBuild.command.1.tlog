@@ -1,0 +1,10 @@
+^C:\USERS\USER\FINAL-YEAR\SECURE_COMM_PACKAGE\BUILD\CMAKEFILES\B5DFBE5911F6D94035D22743B22D86C0\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/User/final-year/secure_comm_package -BC:/Users/User/final-year/secure_comm_package/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/User/final-year/secure_comm_package/build/SecureCommPackage.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

@@ -1,0 +1,40 @@
+^C:\USERS\USER\FINAL-YEAR\SECURE_COMM_PACKAGE\BUILD\CMAKEFILES\E32A8DA261753E8D75554EA11523BC57\SECURE_COMM_CORE.DLL.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -E chdir C:/Users/User/final-year/secure_comm_package/core C:/Users/User/.cargo/bin/cargo.exe build --target x86_64-pc-windows-msvc --release -vv --features pal_libc_mem,secure_memory
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E chdir C:/Users/User/final-year/secure_comm_package/core cbindgen --config cbindgen.toml --crate secure_comm_core --output C:/Users/User/final-year/secure_comm_package/capi/include/secure_comm_core.h
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\USER\FINAL-YEAR\SECURE_COMM_PACKAGE\BUILD\CMAKEFILES\E32A8DA261753E8D75554EA11523BC57\SECURE_COMM_CORE.LIB.RULE
+setlocal
+lib /DEF:"C:/Users/User/final-year/secure_comm_package/secure_comm_core.def" /OUT:"C:/Users/User/final-year/secure_comm_package/target/x86_64-pc-windows-msvc/release/secure_comm_core.lib" /MACHINE:X64
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\USER\FINAL-YEAR\SECURE_COMM_PACKAGE\BUILD\CMAKEFILES\B5DFBE5911F6D94035D22743B22D86C0\CORE_RUST_LIBRARY.RULE
+setlocal
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\USER\FINAL-YEAR\SECURE_COMM_PACKAGE\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/User/final-year/secure_comm_package -BC:/Users/User/final-year/secure_comm_package/build --check-stamp-file C:/Users/User/final-year/secure_comm_package/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

@@ -1,0 +1,38 @@
+language = "C"
+header = """
+#ifndef SECURE_COMM_CORE_H
+#define SECURE_COMM_CORE_H
+
+#include <stdint.h>
+#include <stddef.h>
+#include <stdbool.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+// Forward declarations for opaque types
+typedef struct SC_Session SC_Session;
+typedef struct SC_SecureSession SC_SecureSession;
+"""
+
+trailer = """
+#ifdef __cplusplus
+}
+#endif
+
+#endif // SECURE_COMM_CORE_H
+"""
+
+[parse]
+parse_deps = true
+include = ["secure_comm_core"]
+
+[export]
+prefix = "SC_"
+include = ["SecureSession"]
+item_types = ["functions"]
+renaming_overrides_prefixing = true
+
+[defines]
+"windows" = "_WIN32"

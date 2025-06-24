@@ -1,0 +1,5 @@
+C:/Users/User/final-year/secure_comm_package/core/CMakeFiles/core_rust_library.dir
+C:/Users/User/final-year/secure_comm_package/core/CMakeFiles/secure_comm_capi.dir
+C:/Users/User/final-year/secure_comm_package/core/CMakeFiles/INSTALL.dir
+C:/Users/User/final-year/secure_comm_package/core/CMakeFiles/ALL_BUILD.dir
+C:/Users/User/final-year/secure_comm_package/core/CMakeFiles/ZERO_CHECK.dir

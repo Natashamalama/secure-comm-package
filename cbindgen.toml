@@ -1,0 +1,14 @@
+language = "C"
+include_guard = "SECURE_COMM_CORE_H"
+
+[parse]
+parse_deps = true
+
+[export]
+prefix = "SC_"
+include = ["*", "SecureSession", "SecureCommError"]
+
+[defines]
+"windows" = "_WIN32"
+
+documentation = "true"

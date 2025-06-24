@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\User\final-year\secure_comm_package\core\CMakeFiles\e32a8da261753e8d75554ea11523bc57\secure_comm_core.dll.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\final-year\secure_comm_package\core\CMakeFiles\e32a8da261753e8d75554ea11523bc57\secure_comm_core.lib.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\final-year\secure_comm_package\core\CMakeFiles\5c6539d2e51950a27054dce5f93414f1\core_rust_library.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\User\final-year\secure_comm_package\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\Users\User\final-year\secure_comm_package\core\CMakeFiles\core_rust_library" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{F82EA068-8E5F-3506-A1E1-3867830D5BD0}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

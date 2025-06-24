@@ -1,0 +1,10 @@
+^C:\USERS\USER\FINAL-YEAR\SECURE_COMM_PACKAGE\CAPI\TEST_APP\BUILD\CMAKEFILES\13E51B36113D20D3452D6669226074ED\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/User/final-year/secure_comm_package/capi/test_app -BC:/Users/User/final-year/secure_comm_package/capi/test_app/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/User/final-year/secure_comm_package/capi/test_app/build/SecureCommTestApp.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

@@ -1,0 +1,20 @@
+^C:\USERS\USER\FINAL-YEAR\SECURE_COMM_PACKAGE\CORE\CMAKEFILES\5C6539D2E51950A27054DCE5F93414F1\RUST_CORE.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -E chdir C:/Users/User/final-year/secure_comm_package/core C:/Users/User/.cargo/bin/cargo.exe build --target x86_64-pc-windows-msvc --release
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\USER\FINAL-YEAR\SECURE_COMM_PACKAGE\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/User/final-year/secure_comm_package -BC:/Users/User/final-year/secure_comm_package/core --check-stamp-file C:/Users/User/final-year/secure_comm_package/core/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
