@@ -35,6 +35,61 @@
       .quickstart-cards, .feature-list { flex-direction: column; }
       main { padding: 1em; }
     }
+    .quickstart-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2em;
+      justify-content: space-between;
+      margin-top: 1.5em;
+    }
+    .quickstart-card {
+      flex: 1 1 260px;
+      min-width: 220px;
+      background: linear-gradient(135deg, #f8fafc 70%, #e3eafc 100%);
+      border-radius: 12px;
+      box-shadow: 0 2px 12px #0001;
+      padding: 1.2em 1em 1em 1em;
+      margin-bottom: 1em;
+      transition: box-shadow 0.2s, transform 0.2s;
+      border: 1.5px solid #e0e7ef;
+    }
+    .quickstart-card:hover {
+      box-shadow: 0 4px 24px #2b7cff22;
+      transform: translateY(-2px) scale(1.02);
+    }
+    .quickstart-card h3 {
+      margin-top: 0;
+      margin-bottom: 0.7em;
+      font-size: 1.15em;
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+    }
+    .quickstart-card.nodejs {
+      border-left: 5px solid #7fc728;
+      background: linear-gradient(135deg, #f8fafc 70%, #e6f7e6 100%);
+    }
+    .quickstart-card.python {
+      border-left: 5px solid #3776ab;
+      background: linear-gradient(135deg, #f8fafc 70%, #e6f0fa 100%);
+    }
+    .quickstart-card.csharp {
+      border-left: 5px solid #68217a;
+      background: linear-gradient(135deg, #f8fafc 70%, #f3e6fa 100%);
+    }
+    .quickstart-card pre {
+      background: #f4f8fb;
+      color: #23272e;
+      border-radius: 6px;
+      padding: 1em;
+      font-size: 1em;
+      margin: 0;
+      border: 1px solid #e0e7ef;
+      box-shadow: none;
+    }
+    @media (max-width: 900px) {
+      .quickstart-grid { flex-direction: column; gap: 1.2em; }
+    }
   </style>
 </head>
 <body>
@@ -73,24 +128,70 @@
           </ul>
         </div>
       </div>
-      <p>SecureComm provides secure session management, key exchange, and authenticated encryption for modern applications. Designed for easy integration across multiple languages and platforms.</p>
+      <p>SecureComm provides secure session management, key exchange, and authenticated encryption for modern applications. Designed for easy integration across multiple languages and platforms, SecureComm empowers developers to build secure, interoperable systems with minimal effort. By leveraging a high-performance Rust core and robust FFI bindings, it ensures both speed and safety, while abstracting away cryptographic complexity. Whether you are building desktop, server, or cross-platform applications, SecureComm delivers a unified API for secure communications, making it ideal for fintech, IoT, enterprise, and privacy-focused solutions. Its design prioritizes usability, reliability, and future-proof cryptographic standards, helping you protect sensitive data and user privacy with confidence.</p>
+    </section>
+    <section>
+      <h2>Getting Started</h2>
+      <ul>
+        <li><b>Read the <a href="./TUTORIAL.md">Step-by-step Tutorial</a></b> for full setup and usage instructions.</li>
+      </ul>
+      <p><b>Note:</b> SecureComm is not yet published on PyPI, npm, or NuGet. Please clone or download this repository and follow the instructions below for each language.</p>
+      <ul>
+        <li><b>General steps:</b></li>
+        <li>1. <b>Clone or download</b> this repository to your machine.</li>
+        <li>2. <b>Open a terminal</b> and navigate to the binding directory for your language:</li>
+      </ul>
+      <div class="quickstart-grid">
+        <div class="quickstart-card nodejs">
+          <h3><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" style="height:1.2em;vertical-align:middle;"> Node.js</h3>
+          <pre><code># Clone the repo and install dependencies
+# (replace <your-repo-url> with the actual URL)
+git clone <your-repo-url>
+cd secure_comm_package/bindings/nodejs
+npm install
+</code></pre>
+        </div>
+        <div class="quickstart-card python">
+          <h3><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" style="height:1.2em;vertical-align:middle;"> Python</h3>
+          <pre><code># Clone the repo and install locally
+# (replace <your-repo-url> with the actual URL)
+git clone <your-repo-url>
+cd secure_comm_package/bindings/python
+pip install .
+</code></pre>
+        </div>
+        <div class="quickstart-card csharp">
+          <h3><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="C#" style="height:1.2em;vertical-align:middle;"> C#</h3>
+          <pre><code># Clone the repo and add the project reference
+# (replace <your-repo-url> with the actual URL)
+git clone <your-repo-url>
+cd secure_comm_package/bindings/csharp
+dotnet add reference SecureComm.csproj
+</code></pre>
+        </div>
+        <div class="quickstart-card c">
+          <h3><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C" style="height:1.2em;vertical-align:middle;"> C</h3>
+          <pre><code># Download the release ZIP and follow README.md for CMake/C integration
+# Or build from source using CMake in the capi/ directory</code></pre>
+        </div>
+      </div>
     </section>
     <section>
       <h2>Quick Start</h2>
-      <div class="quickstart-cards">
-        <div class="card">
-          <h3>Node.js</h3>
-          <pre><code>const {{ SecureSession }} = require('secure_comm_node');
+      <div class="quickstart-grid">
+        <div class="quickstart-card nodejs">
+          <h3><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" style="height:1.2em;vertical-align:middle;"> Node.js</h3>
+          <pre><code>const { SecureSession } = require('secure_comm_node');
 const sess = new SecureSession();
 const pubkey = sess.getPublicKey();
 // ... exchange keys ...
 sess.computeSharedSecret(peerPubkey);
-const {{ ciphertext, nonce }} = sess.encrypt(Buffer.from('hello world'));
+const { ciphertext, nonce } = sess.encrypt(Buffer.from('hello world'));
 const plaintext = sess.decrypt(ciphertext, nonce);
 </code></pre>
         </div>
-        <div class="card">
-          <h3>Python</h3>
+        <div class="quickstart-card python">
+          <h3><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" style="height:1.2em;vertical-align:middle;"> Python</h3>
           <pre><code>from secure_comm import SecureSession
 sess = SecureSession()
 pubkey = sess.get_public_key()
@@ -100,8 +201,8 @@ ciphertext, nonce = sess.encrypt(b"hello world")
 plaintext = sess.decrypt(ciphertext, nonce)
 </code></pre>
         </div>
-        <div class="card">
-          <h3>C#</h3>
+        <div class="quickstart-card csharp">
+          <h3><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="C#" style="height:1.2em;vertical-align:middle;"> C#</h3>
           <pre><code>using SecureComm;
 var sess = new SecureSession();
 byte[] pubkey = sess.GetPublicKey();
