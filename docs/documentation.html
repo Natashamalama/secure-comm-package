@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SecureComm Documentation & Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mini.css/3.0.1/mini-default.min.css">
+  <style>
+    body { background: #f8fafc; }
+    header {
+      background: #1a2233;
+      color: #fff;
+      padding: 2em 0 1em 0;
+      text-align: center;
+      border-radius: 0 0 1em 1em;
+      box-shadow: 0 2px 8px #0001;
+    }
+    header h1 { margin-bottom: 0.2em; font-size: 2.5em; }
+    header p { color: #b0c4de; font-size: 1.2em; }
+    main { max-width: 900px; margin: 2em auto; background: #fff; border-radius: 1em; box-shadow: 0 2px 16px #0002; padding: 2em; }
+    section { margin-bottom: 2.5em; }
+    h2 { color: #1a2233; border-bottom: 2px solid #e0e7ef; padding-bottom: 0.2em; }
+    .quickstart-cards { display: flex; flex-wrap: wrap; gap: 1.5em; }
+    .card { flex: 1 1 250px; background: #f4f7fb; border-radius: 0.7em; box-shadow: 0 1px 4px #0001; padding: 1.2em; }
+    .card h3 { margin-top: 0; }
+    pre { background: #23272e; color: #e0e6f0; border-radius: 0.5em; padding: 1em; font-size: 1em; overflow-x: auto; }
+    ul.api-links { list-style: none; padding: 0; }
+    ul.api-links li { margin: 0.5em 0; }
+    ul.api-links a { color: #1a6ed8; font-weight: 500; }
+    .feature-list { display: flex; flex-wrap: wrap; gap: 2em; margin: 2em 0; }
+    .feature { flex: 1 1 200px; background: #eaf1fb; border-radius: 0.7em; padding: 1em 1.2em; box-shadow: 0 1px 4px #0001; }
+    .feature h4 { margin-top: 0; color: #1a2233; }
+    footer { text-align: center; color: #888; margin-top: 3em; font-size: 1em; }
+    @media (max-width: 700px) {
+      .quickstart-cards, .feature-list { flex-direction: column; }
+      main { padding: 1em; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SecureComm</h1>
+    <p>Cross-Language Secure Communication & Cryptography<br>
+      <span style="font-size:0.95em; color:#7ec4ff;">Rust core &middot; C &middot; Node.js &middot; Python &middot; C#</span>
+    </p>
+  </header>
+  <main>
+    <section>
+      <h2>Overview</h2>
+      <div class="feature-list">
+        <div class="feature">
+          <h4>Modern Cryptography</h4>
+          <ul>
+            <li>X25519 key exchange</li>
+            <li>AES-GCM authenticated encryption</li>
+            <li>Secure session abstraction</li>
+          </ul>
+        </div>
+        <div class="feature">
+          <h4>Multi-Language</h4>
+          <ul>
+            <li>Rust core library</li>
+            <li>C API (FFI)</li>
+            <li>Node.js, Python, C# bindings</li>
+          </ul>
+        </div>
+        <div class="feature">
+          <h4>Easy Integration</h4>
+          <ul>
+            <li>Simple, high-level APIs</li>
+            <li>Cross-platform: Windows, macOS, Linux</li>
+            <li>Robust FFI and memory safety</li>
+          </ul>
+        </div>
+      </div>
+      <p>SecureComm provides secure session management, key exchange, and authenticated encryption for modern applications. Designed for easy integration across multiple languages and platforms.</p>
+    </section>
+    <section>
+      <h2>Quick Start</h2>
+      <div class="quickstart-cards">
+        <div class="card">
+          <h3>Node.js</h3>
+          <pre><code>const {{ SecureSession }} = require('secure_comm_node');
+const sess = new SecureSession();
+const pubkey = sess.getPublicKey();
+// ... exchange keys ...
+sess.computeSharedSecret(peerPubkey);
+const {{ ciphertext, nonce }} = sess.encrypt(Buffer.from('hello world'));
+const plaintext = sess.decrypt(ciphertext, nonce);
+</code></pre>
+        </div>
+        <div class="card">
+          <h3>Python</h3>
+          <pre><code>from secure_comm import SecureSession
+sess = SecureSession()
+pubkey = sess.get_public_key()
+# ... exchange keys ...
+sess.compute_shared_secret(peer_pubkey)
+ciphertext, nonce = sess.encrypt(b"hello world")
+plaintext = sess.decrypt(ciphertext, nonce)
+</code></pre>
+        </div>
+        <div class="card">
+          <h3>C#</h3>
+          <pre><code>using SecureComm;
+var sess = new SecureSession();
+byte[] pubkey = sess.GetPublicKey();
+// ... exchange keys ...
+sess.ComputeSharedSecret(peerPubkey);
+(byte[] ciphertext, byte[] nonce) = sess.Encrypt(Encoding.UTF8.GetBytes("hello world"));
+byte[] plaintext = sess.Decrypt(ciphertext, nonce);
+</code></pre>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>API Documentation</h2>
+      <ul class="api-links">
+        <li><a href="./capi/index.html">C API (Doxygen)</a></li>
+        <li><a href="./rust/index.html">Rust Core (cargo doc)</a></li>
+        <li><a href="../bindings/nodejs/index.dox.js">Node.js JSDoc</a></li>
+        <li><a href="../bindings/python/README.md">Python API</a></li>
+        <li><a href="../bindings/csharp/README.md">C# API</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Interoperability</h2>
+      <p>Keys and ciphertexts are compatible across all bindings. You can exchange messages between Node.js, Python, and C# seamlessly.</p>
+    </section>
+    <section>
+      <h2>Performance & Validation</h2>
+      <p>Run the example apps in each binding to benchmark encryption/decryption throughput and latency. Use the automated validation script to ensure all bindings work end-to-end after each build or release.</p>
+    </section>
+    <footer>
+      <p>See <a href="../README.md">README.md</a> and <a href="./TUTORIAL.md">TUTORIAL.md</a> for more details.<br>
+      &copy; 2025 SecureComm Project</p>
+    </footer>
+  </main>
+</body>
+</html>
