@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SecureComm Documentation & Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mini.css/3.0.1/mini-default.min.css">
+  <style>
+    body { background: #f8fafc; }
+    header {
+      background: #1a2233;
+      color: #fff;
+      padding: 2em 0 1em 0;
+      text-align: center;
+      border-radius: 0 0 1em 1em;
+      box-shadow: 0 2px 8px #0001;
+    }
+    header h1 { margin-bottom: 0.2em; font-size: 2.5em; }
+    header p { color: #b0c4de; font-size: 1.2em; }
+    main { max-width: 900px; margin: 2em auto; background: #fff; border-radius: 1em; box-shadow: 0 2px 16px #0002; padding: 2em; }
+    section { margin-bottom: 2.5em; }
+    h2 { color: #1a2233; border-bottom: 2px solid #e0e7ef; padding-bottom: 0.2em; }
+    .quickstart-cards { display: flex; flex-wrap: wrap; gap: 1.5em; }
+    .card { flex: 1 1 250px; background: #f4f7fb; border-radius: 0.7em; box-shadow: 0 1px 4px #0001; padding: 1.2em; }
+    .card h3 { margin-top: 0; }
+    pre { background: #23272e; color: #e0e6f0; border-radius: 0.5em; padding: 1em; font-size: 1em; overflow-x: auto; }
+    ul.api-links { list-style: none; padding: 0; }
+    ul.api-links li { margin: 0.5em 0; }
+    ul.api-links a { color: #1a6ed8; font-weight: 500; }
+    .feature-list { display: flex; flex-wrap: wrap; gap: 2em; margin: 2em 0; }
+    .feature { flex: 1 1 200px; background: #eaf1fb; border-radius: 0.7em; padding: 1em 1.2em; box-shadow: 0 1px 4px #0001; }
+    .feature h4 { margin-top: 0; color: #1a2233; }
+    footer { text-align: center; color: #888; margin-top: 3em; font-size: 1em; }
+    @media (max-width: 700px) {
+      .quickstart-cards, .feature-list { flex-direction: column; }
+      main { padding: 1em; }
+    }
+    .quickstart-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2em;
+      justify-content: space-between;
+      margin-top: 1.5em;
+    }
+    .quickstart-card {
+      flex: 1 1 260px;
+      min-width: 220px;
+      background: linear-gradient(135deg, #f8fafc 70%, #e3eafc 100%);
+      border-radius: 12px;
+      box-shadow: 0 2px 12px #0001;
+      padding: 1.2em 1em 1em 1em;
+      margin-bottom: 1em;
+      transition: box-shadow 0.2s, transform 0.2s;
+      border: 1.5px solid #e0e7ef;
+    }
+    .quickstart-card:hover {
+      box-shadow: 0 4px 24px #2b7cff22;
+      transform: translateY(-2px) scale(1.02);
+    }
+    .quickstart-card h3 {
+      margin-top: 0;
+      margin-bottom: 0.7em;
+      font-size: 1.15em;
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+    }
+    .quickstart-card.nodejs {
+      border-left: 5px solid #7fc728;
+      background: linear-gradient(135deg, #f8fafc 70%, #e6f7e6 100%);
+    }
+    .quickstart-card.python {
+      border-left: 5px solid #3776ab;
+      background: linear-gradient(135deg, #f8fafc 70%, #e6f0fa 100%);
+    }
+    .quickstart-card.csharp {
+      border-left: 5px solid #68217a;
+      background: linear-gradient(135deg, #f8fafc 70%, #f3e6fa 100%);
+    }
+    .quickstart-card pre {
+      background: #f4f8fb;
+      color: #23272e;
+      border-radius: 6px;
+      padding: 1em;
+      font-size: 1em;
+      margin: 0;
+      border: 1px solid #e0e7ef;
+      box-shadow: none;
+    }
+    @media (max-width: 900px) {
+      .quickstart-grid { flex-direction: column; gap: 1.2em; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SecureComm</h1>
+    <p>Cross-Language Secure Communication & Cryptography<br>
+      <span style="font-size:0.95em; color:#7ec4ff;">Rust core &middot; C &middot; Node.js &middot; Python &middot; C#</span>
+    </p>
+  </header>
+  <main>
+    <section>
+      <h2>Overview</h2>
+      <div class="feature-list">
+        <div class="feature">
+          <h4>Modern Cryptography</h4>
+          <ul>
+            <li>X25519 key exchange</li>
+            <li>AES-GCM authenticated encryption</li>
+            <li>Secure session abstraction</li>
+          </ul>
+        </div>
+        <div class="feature">
+          <h4>Multi-Language</h4>
+          <ul>
+            <li>Rust core library</li>
+            <li>C API (FFI)</li>
+            <li>Node.js, Python, C# bindings</li>
+          </ul>
+        </div>
+        <div class="feature">
+          <h4>Easy Integration</h4>
+          <ul>
+            <li>Simple, high-level APIs</li>
+            <li>Cross-platform: Windows, macOS, Linux</li>
+            <li>Robust FFI and memory safety</li>
+          </ul>
+        </div>
+      </div>
+      <p>SecureComm provides secure session management, key exchange, and authenticated encryption for modern applications. Designed for easy integration across multiple languages and platforms, SecureComm empowers developers to build secure, interoperable systems with minimal effort. By leveraging a high-performance Rust core and robust FFI bindings, it ensures both speed and safety, while abstracting away cryptographic complexity. Whether you are building desktop, server, or cross-platform applications, SecureComm delivers a unified API for secure communications, making it ideal for fintech, IoT, enterprise, and privacy-focused solutions. Its design prioritizes usability, reliability, and future-proof cryptographic standards, helping you protect sensitive data and user privacy with confidence.</p>
+    </section>
+    <section>
+      <h2>Getting Started</h2>
+      <ul>
+        <li><b>Read the <a href="./TUTORIAL.md">Step-by-step Tutorial</a></b> for full setup and usage instructions.</li>
+      </ul>
+      <p><b>Note:</b> SecureComm is not yet published on PyPI, npm, or NuGet. Please clone or download this repository and follow the instructions below for each language.</p>
+      <ul>
+        <li><b>General steps:</b></li>
+        <li>1. <b>Clone or download</b> this repository to your machine.</li>
+        <li>2. <b>Open a terminal</b> and navigate to the binding directory for your language:</li>
+      </ul>
+      <div class="quickstart-grid">
+        <div class="quickstart-card nodejs">
+          <h3><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" style="height:1.2em;vertical-align:middle;"> Node.js</h3>
+          <pre><code># Clone the repo and build the project
+# (replace <your-repo-url> with the actual URL)
+git clone <your-repo-url>
+cd secure_comm_package
+
+# Build Rust core with required features
+cargo build --release --features pal_libc_mem
+
+# Build C API with CMake
+cmake -B build -S .
+cmake --build build --config Release
+
+# Copy DLLs and install Node.js binding
+./copy_dlls_all.ps1
+cd bindings/nodejs
+npm install
+</code></pre>
+        </div>
+        <div class="quickstart-card python">
+          <h3><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" style="height:1.2em;vertical-align:middle;"> Python</h3>
+          <pre><code># Clone the repo and build the project
+# (replace <your-repo-url> with the actual URL)
+git clone <your-repo-url>
+cd secure_comm_package
+
+# Build Rust core with required features
+cargo build --release --features pal_libc_mem
+
+# Build C API with CMake
+cmake -B build -S .
+cmake --build build --config Release
+
+# Copy DLLs and install Python binding
+./copy_dlls_all.ps1
+cd bindings/python
+pip install .
+</code></pre>
+        </div>
+        <div class="quickstart-card csharp">
+          <h3><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="C#" style="height:1.2em;vertical-align:middle;"> C#</h3>
+          <pre><code># Clone the repo and build the project
+# (replace <your-repo-url> with the actual URL)
+git clone <your-repo-url>
+cd secure_comm_package
+
+# Build Rust core with required features
+cargo build --release --features pal_libc_mem
+
+# Build C API with CMake
+cmake -B build -S .
+cmake --build build --config Release
+
+# Copy DLLs and add C# project reference
+./copy_dlls_all.ps1
+cd bindings/csharp
+dotnet add reference SecureComm.csproj
+</code></pre>
+        </div>
+        <div class="quickstart-card c">
+          <h3><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C" style="height:1.2em;vertical-align:middle;"> C</h3>
+          <pre><code># Clone the repo and build the project
+# (replace <your-repo-url> with the actual URL)
+git clone <your-repo-url>
+cd secure_comm_package
+
+# Build Rust core with required features
+cargo build --release --features pal_libc_mem
+
+# Build C API with CMake
+cmake -B build -S .
+cmake --build build --config Release
+
+# Use the C API headers and DLLs in capi/include and build/Release/
+</code></pre>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Quick Start</h2>
+      <div class="quickstart-grid">
+        <div class="quickstart-card nodejs">
+          <h3><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" style="height:1.2em;vertical-align:middle;"> Node.js</h3>
+          <pre><code>const { SecureSession } = require('secure_comm_node');
+const sess = new SecureSession();
+const pubkey = sess.getPublicKey();
+// ... exchange keys ...
+sess.computeSharedSecret(peerPubkey);
+const { ciphertext, nonce } = sess.encrypt(Buffer.from('hello world'));
+const plaintext = sess.decrypt(ciphertext, nonce);
+</code></pre>
+        </div>
+        <div class="quickstart-card python">
+          <h3><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" style="height:1.2em;vertical-align:middle;"> Python</h3>
+          <pre><code>from secure_comm import SecureSession
+sess = SecureSession()
+pubkey = sess.get_public_key()
+# ... exchange keys ...
+sess.compute_shared_secret(peer_pubkey)
+ciphertext, nonce = sess.encrypt(b"hello world")
+plaintext = sess.decrypt(ciphertext, nonce)
+</code></pre>
+        </div>
+        <div class="quickstart-card csharp">
+          <h3><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="C#" style="height:1.2em;vertical-align:middle;"> C#</h3>
+          <pre><code>using SecureComm;
+var sess = new SecureSession();
+byte[] pubkey = sess.GetPublicKey();
+// ... exchange keys ...
+sess.ComputeSharedSecret(peerPubkey);
+(byte[] ciphertext, byte[] nonce) = sess.Encrypt(Encoding.UTF8.GetBytes("hello world"));
+byte[] plaintext = sess.Decrypt(ciphertext, nonce);
+</code></pre>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>API Documentation</h2>
+      <ul class="api-links">
+        <li><a href="./capi/index.html">C API (Doxygen)</a></li>
+        <li><a href="./rust/index.html">Rust Core (cargo doc)</a></li>
+        <li><a href="../bindings/nodejs/index.dox.js">Node.js JSDoc</a></li>
+        <li><a href="../bindings/python/README.md">Python API</a></li>
+        <li><a href="../bindings/csharp/README.md">C# API</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Interoperability</h2>
+      <p>Keys and ciphertexts are compatible across all bindings. You can exchange messages between Node.js, Python, and C# seamlessly.</p>
+    </section>
+    <section>
+      <h2>Performance & Validation</h2>
+      <p>Run the example apps in each binding to benchmark encryption/decryption throughput and latency. Use the automated validation script to ensure all bindings work end-to-end after each build or release.</p>
+    </section>
+    <footer>
+      <p>See <a href="../README.md">README.md</a> and <a href="./TUTORIAL.md">TUTORIAL.md</a> for more details.<br>
+      &copy; 2025 SecureComm Project</p>
+    </footer>
+  </main>
+</body>
+</html>

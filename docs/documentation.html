@@ -144,35 +144,80 @@
       <div class="quickstart-grid">
         <div class="quickstart-card nodejs">
           <h3><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" style="height:1.2em;vertical-align:middle;"> Node.js</h3>
-          <pre><code># Clone the repo and install dependencies
+          <pre><code># Clone the repo and build the project
 # (replace <your-repo-url> with the actual URL)
 git clone <your-repo-url>
-cd secure_comm_package/bindings/nodejs
+cd secure_comm_package
+
+# Build Rust core with required features
+cargo build --release --features pal_libc_mem
+
+# Build C API with CMake
+cmake -B build -S .
+cmake --build build --config Release
+
+# Copy DLLs and install Node.js binding
+./copy_dlls_all.ps1
+cd bindings/nodejs
 npm install
 </code></pre>
         </div>
         <div class="quickstart-card python">
           <h3><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" style="height:1.2em;vertical-align:middle;"> Python</h3>
-          <pre><code># Clone the repo and install locally
+          <pre><code># Clone the repo and build the project
 # (replace <your-repo-url> with the actual URL)
 git clone <your-repo-url>
-cd secure_comm_package/bindings/python
+cd secure_comm_package
+
+# Build Rust core with required features
+cargo build --release --features pal_libc_mem
+
+# Build C API with CMake
+cmake -B build -S .
+cmake --build build --config Release
+
+# Copy DLLs and install Python binding
+./copy_dlls_all.ps1
+cd bindings/python
 pip install .
 </code></pre>
         </div>
         <div class="quickstart-card csharp">
           <h3><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="C#" style="height:1.2em;vertical-align:middle;"> C#</h3>
-          <pre><code># Clone the repo and add the project reference
+          <pre><code># Clone the repo and build the project
 # (replace <your-repo-url> with the actual URL)
 git clone <your-repo-url>
-cd secure_comm_package/bindings/csharp
+cd secure_comm_package
+
+# Build Rust core with required features
+cargo build --release --features pal_libc_mem
+
+# Build C API with CMake
+cmake -B build -S .
+cmake --build build --config Release
+
+# Copy DLLs and add C# project reference
+./copy_dlls_all.ps1
+cd bindings/csharp
 dotnet add reference SecureComm.csproj
 </code></pre>
         </div>
         <div class="quickstart-card c">
           <h3><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C" style="height:1.2em;vertical-align:middle;"> C</h3>
-          <pre><code># Download the release ZIP and follow README.md for CMake/C integration
-# Or build from source using CMake in the capi/ directory</code></pre>
+          <pre><code># Clone the repo and build the project
+# (replace <your-repo-url> with the actual URL)
+git clone <your-repo-url>
+cd secure_comm_package
+
+# Build Rust core with required features
+cargo build --release --features pal_libc_mem
+
+# Build C API with CMake
+cmake -B build -S .
+cmake --build build --config Release
+
+# Use the C API headers and DLLs in capi/include and build/Release/
+</code></pre>
         </div>
       </div>
     </section>

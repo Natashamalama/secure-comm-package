@@ -17,3 +17,4 @@ C:\Users\User\final-year\secure_comm_package\bindings\csharp\examples\ConsoleApp
 C:\Users\User\final-year\secure_comm_package\bindings\csharp\examples\ConsoleApp\obj\Release\net8.0\ConsoleApp.pdb
 C:\Users\User\final-year\secure_comm_package\bindings\csharp\examples\ConsoleApp\obj\Release\net8.0\ConsoleApp.genruntimeconfig.cache
 C:\Users\User\final-year\secure_comm_package\bindings\csharp\examples\ConsoleApp\obj\Release\net8.0\ref\ConsoleApp.dll
+C:\Users\User\final-year\secure_comm_package\bindings\csharp\examples\ConsoleApp\obj\Release\net8.0\ConsoleApp.sourcelink.json

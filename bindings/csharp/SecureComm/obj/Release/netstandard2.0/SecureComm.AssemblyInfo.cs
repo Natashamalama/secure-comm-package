@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SecureComm")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f996b522c23c35f66c7245069e1e41bce115d915")]
 [assembly: System.Reflection.AssemblyProductAttribute("SecureComm")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SecureComm")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

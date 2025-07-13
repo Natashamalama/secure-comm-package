@@ -1,0 +1,56 @@
+[package]
+name = "secure_comm_core"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"] # Compile to a C-compatible dynamic library
+
+[dependencies]
+# Cryptography crates
+aes = "0.8.4"
+aes-gcm = "0.10.3"
+x25519-dalek = { version = "2.0.1", features = ["static_secrets"] } 
+rand = { version = "0.8.5", features = ["getrandom"] } 
+generic-array = "0.14.7"
+
+# For Platform Abstraction Layer (PAL) - Secure Randomness
+getrandom = "0.2.15" 
+
+# Utility crates
+cfg-if = "1.0.0"
+
+# For FFI memory management (used when 'pal_libc_mem' feature is enabled)
+libc = { version = "0.2.155", optional = true }
+
+# For securely zeroing sensitive data
+zeroize = "1.8"
+
+# For Key Derivation Function (KDF) - HKDF-SHA256
+hkdf = "0.12.4"
+sha2 = "0.10.8"
+
+# For async support
+threadpool = "1.8.1"
+lazy_static = "1.4.0"
+num_cpus = "1.13.1"
+
+
+[build-dependencies]
+cbindgen = "0.28.0"
+
+[dev-dependencies] 
+# Added hex-literal if it was missing from your version, for tests
+hex-literal = "0.4.1"
+
+# Features section to enable conditional compilation
+[features]
+default = [] # No features enabled by default; explicitly enable them during build/test
+
+# Feature to enable libc-based memory management in PAL
+# When this feature is active, the `libc` dependency becomes non-optional.
+pal_libc_mem = ["dep:libc"]
+
+# Feature to enable zeroize for sensitive data
+# When this feature is active, the `zeroize` dependency becomes active.
+secure_memory = []

@@ -1,0 +1,22 @@
+{
+  "name": "secure-comm-node",
+  "version": "1.0.0",
+  "description": "Node.js binding for the secure_comm C API",
+  "main": "index.js",
+  "scripts": {
+    "test": "node examples/main.js",
+    "postinstall": "powershell -ExecutionPolicy Bypass -File ../../copy_dlls_all.ps1"
+  },
+  "keywords": [
+    "ffi",
+    "crypto",
+    "secure",
+    "rust",
+    "nodejs"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "koffi": "^2.6.2"
+  }
+}

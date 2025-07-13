@@ -1,0 +1,12 @@
+C:\Users\User\final-year\secure_comm_package\bindings\csharp\SecureComm\bin\Debug\netstandard2.0\SecureComm.deps.json
+C:\Users\User\final-year\secure_comm_package\bindings\csharp\SecureComm\bin\Debug\netstandard2.0\SecureComm.dll
+C:\Users\User\final-year\secure_comm_package\bindings\csharp\SecureComm\bin\Debug\netstandard2.0\SecureComm.pdb
+C:\Users\User\final-year\secure_comm_package\bindings\csharp\SecureComm\bin\Debug\netstandard2.0\SecureComm.xml
+C:\Users\User\final-year\secure_comm_package\bindings\csharp\SecureComm\obj\Debug\netstandard2.0\SecureComm.csproj.AssemblyReference.cache
+C:\Users\User\final-year\secure_comm_package\bindings\csharp\SecureComm\obj\Debug\netstandard2.0\SecureComm.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\User\final-year\secure_comm_package\bindings\csharp\SecureComm\obj\Debug\netstandard2.0\SecureComm.AssemblyInfoInputs.cache
+C:\Users\User\final-year\secure_comm_package\bindings\csharp\SecureComm\obj\Debug\netstandard2.0\SecureComm.AssemblyInfo.cs
+C:\Users\User\final-year\secure_comm_package\bindings\csharp\SecureComm\obj\Debug\netstandard2.0\SecureComm.csproj.CoreCompileInputs.cache
+C:\Users\User\final-year\secure_comm_package\bindings\csharp\SecureComm\obj\Debug\netstandard2.0\SecureComm.dll
+C:\Users\User\final-year\secure_comm_package\bindings\csharp\SecureComm\obj\Debug\netstandard2.0\SecureComm.xml
+C:\Users\User\final-year\secure_comm_package\bindings\csharp\SecureComm\obj\Debug\netstandard2.0\SecureComm.pdb

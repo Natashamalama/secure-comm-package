@@ -1,0 +1,8 @@
+is_global = true
+build_property.RootNamespace = SecureComm
+build_property.ProjectDir = C:\Users\User\final-year\secure_comm_package\bindings\csharp\SecureComm\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.CsWinRTUseWindowsUIXamlProjections = false
+build_property.EffectiveAnalysisLevelStyle = 
+build_property.EnableCodeStyleSeverity = 

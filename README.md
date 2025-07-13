@@ -32,7 +32,7 @@ SecureComm is a cross-platform, cross-language cryptographic communication packa
 ### 1. Build the Rust Core and C API
 
 ```
-cargo build --release
+cargo build --release --features pal_libc_mem
 cmake -B build -S .
 cmake --build build --config Release
 ```
