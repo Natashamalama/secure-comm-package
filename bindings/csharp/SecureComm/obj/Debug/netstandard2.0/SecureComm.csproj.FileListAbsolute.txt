@@ -10,3 +10,4 @@ C:\Users\User\final-year\secure_comm_package\bindings\csharp\SecureComm\obj\Debu
 C:\Users\User\final-year\secure_comm_package\bindings\csharp\SecureComm\obj\Debug\netstandard2.0\SecureComm.dll
 C:\Users\User\final-year\secure_comm_package\bindings\csharp\SecureComm\obj\Debug\netstandard2.0\SecureComm.xml
 C:\Users\User\final-year\secure_comm_package\bindings\csharp\SecureComm\obj\Debug\netstandard2.0\SecureComm.pdb
+C:\Users\User\final-year\secure_comm_package\bindings\csharp\SecureComm\obj\Debug\netstandard2.0\SecureComm.sourcelink.json

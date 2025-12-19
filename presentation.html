@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureComm - 5 Minute Presentation</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            line-height: 1.6;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        h1 { font-size: 3rem; margin-bottom: 1rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        h2 { font-size: 2.5rem; margin-bottom: 1.5rem; color: #ffd700; }
+        h3 { font-size: 2rem; margin-bottom: 1rem; color: #87ceeb; }
+        
+        .subtitle { font-size: 1.5rem; opacity: 0.9; margin-bottom: 2rem; }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .feature {
+            background: rgba(255,255,255,0.15);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 5px solid #ffd700;
+        }
+        
+        .demo-section {
+            background: rgba(0,0,0,0.3);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .command {
+            background: #2d3748;
+            color: #68d391;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            text-align: left;
+        }
+        
+        .highlight { color: #ffd700; font-weight: bold; }
+        .emoji { font-size: 2rem; margin: 0 0.5rem; }
+        
+        ul { 
+            text-align: left; 
+            max-width: 600px; 
+            margin: 0 auto;
+        }
+        li { 
+            margin: 1rem 0; 
+            font-size: 1.3rem;
+            padding-left: 1rem;
+        }
+        
+        .timer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .slide-number {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="timer" id="timer">⏱️ 0:00</div>
+    <div class="slide-number" id="slideNumber">1 / 6</div>
+    
+    <div class="container">
+        <!-- Slide 1: Title -->
+        <div class="slide" id="slide1">
+            <h1>🔐 SecureComm</h1>
+            <p class="subtitle">Cross-Language Secure Communication Library</p>
+            <div style="font-size: 1.2rem; margin-top: 2rem;">
+                <span class="emoji">🦀</span> Rust Core 
+                <span class="emoji">🔗</span> C API 
+                <span class="emoji">🟨</span> Node.js 
+                <span class="emoji">🐍</span> Python 
+                <span class="emoji">💎</span> C#
+            </div>
+            <p style="margin-top: 2rem; font-size: 1.1rem; opacity: 0.8;">
+                One Library • Multiple Languages • True Interoperability
+            </p>
+        </div>
+
+        <!-- Slide 2: Problem & Solution -->
+        <div class="slide" id="slide2">
+            <h2>🎯 The Challenge</h2>
+            <div class="feature-grid">
+                <div class="feature">
+                    <h3>❌ The Problem</h3>
+                    <p>Modern apps need secure communication across multiple programming languages, but crypto libraries are usually language-specific</p>
+                </div>
+                <div class="feature">
+                    <h3>✅ The Solution</h3>
+                    <p>SecureComm provides a single, secure crypto library that works seamlessly across C, Node.js, Python, and C#</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Demo -->
+        <div class="slide" id="slide3">
+            <h2>🚀 Live Demo</h2>
+            <div class="demo-section">
+                <h3>One Command Builds Everything:</h3>
+                <div class="command">python build_all.py</div>
+                
+                <h3>Cross-Language Magic:</h3>
+                <div class="command">cd bindings\python\examples ; python example.py</div>
+                <div class="command">cd ..\..\nodejs\examples ; node index.js</div>
+                
+                <h3>Cross-Language Encryption:</h3>
+                <div class="command">python demo_encrypt.py ; cd ..\..\nodejs\examples ; node demo_decrypt.js</div>
+            </div>
+            <p style="margin-top: 2rem; font-size: 1.3rem;">
+                <span class="highlight">Same cryptographic keys work across all languages!</span>
+            </p>
+        </div>
+
+        <!-- Slide 4: Technical Highlights -->
+        <div class="slide" id="slide4">
+            <h2>⚡ Technical Excellence</h2>
+            <div class="feature-grid">
+                <div class="feature">
+                    <h3>🦀 Rust Core</h3>
+                    <p>Memory-safe, high-performance cryptography (X25519 + AES-GCM)</p>
+                </div>
+                <div class="feature">
+                    <h3>🌍 Cross-Platform</h3>
+                    <p>Windows, macOS, Linux support with automated builds</p>
+                </div>
+                <div class="feature">
+                    <h3>👨‍💻 Developer-Friendly</h3>
+                    <p>Single build script, comprehensive docs, automated workflows</p>
+                </div>
+                <div class="feature">
+                    <h3>🔒 Production-Ready</h3>
+                    <p>Full test suite, validation scripts, CI-ready automation</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Key Features -->
+        <div class="slide" id="slide5">
+            <h2>🌟 Key Features</h2>
+            <ul>
+                <li><span class="highlight">🔄 Interoperability:</span> Keys and ciphertexts work across all languages</li>
+                <li><span class="highlight">🔐 Modern Crypto:</span> Industry-standard X25519 + AES-GCM algorithms</li>
+                <li><span class="highlight">⚡ Easy Integration:</span> Simple APIs with clear documentation</li>
+                <li><span class="highlight">🤖 Automated Everything:</span> Build, test, package, validate workflows</li>
+                <li><span class="highlight">📚 Comprehensive Docs:</span> Professional documentation and examples</li>
+            </ul>
+        </div>
+
+        <!-- Slide 6: Impact & Future -->
+        <div class="slide" id="slide6">
+            <h2>🎯 Impact & Future</h2>
+            <div class="feature-grid">
+                <div class="feature">
+                    <h3>🏢 Use Cases</h3>
+                    <ul style="max-width: 100%;">
+                        <li>Fintech applications</li>
+                        <li>IoT device communication</li>
+                        <li>Enterprise security</li>
+                        <li>Privacy-focused apps</li>
+                    </ul>
+                </div>
+                <div class="feature">
+                    <h3>🚀 Ready For</h3>
+                    <ul style="max-width: 100%;">
+                        <li>Open source release</li>
+                        <li>Package publishing (PyPI, npm, NuGet)</li>
+                        <li>Production deployment</li>
+                        <li>Community contributions</li>
+                    </ul>
+                </div>
+            </div>
+            <h3 style="margin-top: 2rem; color: #ffd700;">
+                Building the future of cross-language cryptography! 🔐✨
+            </h3>
+        </div>
+    </div>
+
+    <script>
+        let startTime = Date.now();
+        let currentSlide = 1;
+        const totalSlides = 6;
+
+        function updateTimer() {
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            const minutes = Math.floor(elapsed / 60);
+            const seconds = elapsed % 60;
+            document.getElementById('timer').textContent = `⏱️ ${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function updateSlideNumber() {
+            document.getElementById('slideNumber').textContent = `${currentSlide} / ${totalSlides}`;
+        }
+
+        // Update timer every second
+        setInterval(updateTimer, 1000);
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                if (currentSlide < totalSlides) {
+                    currentSlide++;
+                    document.getElementById(`slide${currentSlide}`).scrollIntoView({ behavior: 'smooth' });
+                    updateSlideNumber();
+                }
+            } else if (e.key === 'ArrowLeft') {
+                if (currentSlide > 1) {
+                    currentSlide--;
+                    document.getElementById(`slide${currentSlide}`).scrollIntoView({ behavior: 'smooth' });
+                    updateSlideNumber();
+                }
+            } else if (e.key === 'Home') {
+                currentSlide = 1;
+                document.getElementById(`slide${currentSlide}`).scrollIntoView({ behavior: 'smooth' });
+                updateSlideNumber();
+            } else if (e.key === 'r' || e.key === 'R') {
+                // Reset timer
+                startTime = Date.now();
+            }
+        });
+
+        // Click to advance slides
+        document.addEventListener('click', function(e) {
+            if (e.target.tagName !== 'A') {
+                if (currentSlide < totalSlides) {
+                    currentSlide++;
+                    document.getElementById(`slide${currentSlide}`).scrollIntoView({ behavior: 'smooth' });
+                    updateSlideNumber();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

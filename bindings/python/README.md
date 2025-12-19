@@ -11,11 +11,11 @@ pip install .
 ## Usage Example
 
 ```python
-from secure_comm import SecureSession
+from secure_comm_py import SecureSession
 
 # Initialize library (optional, usually handled automatically)
-import secure_comm
-secure_comm.initialize()
+import secure_comm_py
+secure_comm_py.initialize()
 
 # Create a session
 sess = SecureSession()
@@ -32,9 +32,8 @@ ciphertext, nonce = sess.encrypt(b"hello world")
 # Decrypt a message
 plaintext = sess.decrypt(ciphertext, nonce)
 
-# Clean up
-sess.destroy()
-secure_comm.deinitialize()
+# Sessions are automatically cleaned up when they go out of scope
+secure_comm_py.deinitialize()
 ```
 
 ## API

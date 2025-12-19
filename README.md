@@ -29,6 +29,22 @@ SecureComm is a cross-platform, cross-language cryptographic communication packa
 
 ## Build Instructions
 
+### Option 1: Automated Build (Recommended)
+
+Run the automated build script that handles everything:
+
+```bash
+python build_all.py
+```
+
+This script will:
+1. Build the Rust core with required features
+2. Build the C API with CMake
+3. Copy DLLs to all binding directories
+4. Install/build each language binding
+
+### Option 2: Manual Build
+
 ### 1. Build the Rust Core and C API
 
 ```

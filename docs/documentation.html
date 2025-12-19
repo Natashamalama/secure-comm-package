@@ -135,11 +135,21 @@
       <ul>
         <li><b>Read the <a href="./TUTORIAL.md">Step-by-step Tutorial</a></b> for full setup and usage instructions.</li>
       </ul>
-      <p><b>Note:</b> SecureComm is not yet published on PyPI, npm, or NuGet. Please clone or download this repository and follow the instructions below for each language.</p>
+      <p><b>Note:</b> SecureComm is not yet published on PyPI, npm, or NuGet. Please clone or download this repository and follow the instructions below.</p>
+      
+      <div style="background: #e8f4f8; border-left: 4px solid #2196F3; padding: 1em; margin: 1em 0; border-radius: 4px;">
+        <h4 style="margin-top: 0; color: #1976D2;">🚀 Quick Build (Recommended)</h4>
+        <pre style="background: #f5f5f5; color: #333; margin: 0.5em 0;"><code># Clone the repo and run the automated build script
+git clone &lt;your-repo-url&gt;
+cd secure_comm_package
+python build_all.py</code></pre>
+        <p style="margin-bottom: 0; font-size: 0.9em;">This script automatically builds everything in the correct order!</p>
+      </div>
+
+      <p><b>Manual build steps (if you prefer):</b></p>
       <ul>
-        <li><b>General steps:</b></li>
         <li>1. <b>Clone or download</b> this repository to your machine.</li>
-        <li>2. <b>Open a terminal</b> and navigate to the binding directory for your language:</li>
+        <li>2. <b>Open a terminal</b> and navigate to the project root, then follow the language-specific steps below:</li>
       </ul>
       <div class="quickstart-grid">
         <div class="quickstart-card nodejs">
@@ -196,10 +206,10 @@ cargo build --release --features pal_libc_mem
 cmake -B build -S .
 cmake --build build --config Release
 
-# Copy DLLs and add C# project reference
+# Copy DLLs and build C# project
 ./copy_dlls_all.ps1
-cd bindings/csharp
-dotnet add reference SecureComm.csproj
+cd bindings/csharp/SecureComm
+dotnet build
 </code></pre>
         </div>
         <div class="quickstart-card c">
@@ -237,7 +247,7 @@ const plaintext = sess.decrypt(ciphertext, nonce);
         </div>
         <div class="quickstart-card python">
           <h3><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" style="height:1.2em;vertical-align:middle;"> Python</h3>
-          <pre><code>from secure_comm import SecureSession
+          <pre><code>from secure_comm_py import SecureSession
 sess = SecureSession()
 pubkey = sess.get_public_key()
 # ... exchange keys ...

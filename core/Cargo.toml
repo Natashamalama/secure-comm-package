@@ -45,7 +45,7 @@ hex-literal = "0.4.1"
 
 # Features section to enable conditional compilation
 [features]
-default = [] # No features enabled by default; explicitly enable them during build/test
+default = ["pal_libc_mem"] # No features enabled by default; explicitly enable them during build/test
 
 # Feature to enable libc-based memory management in PAL
 # When this feature is active, the `libc` dependency becomes non-optional.

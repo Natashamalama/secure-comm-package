@@ -9,9 +9,9 @@ if str(src_path) not in sys.path:
     sys.path.insert(0, str(src_path))
 
 try:
-    import secure_comm as sc
+    import secure_comm_py as sc
 except ImportError:
-    print('ERROR: Could not import secure_comm. Make sure src/secure_comm.py exists or install the package.')
+    print('ERROR: Could not import secure_comm_py. Make sure src/secure_comm_py exists or install the package.')
     sys.exit(1)
 
 def main():
@@ -31,8 +31,7 @@ def main():
     decrypted = bob.decrypt(ciphertext, nonce)
     print('Decrypted:', decrypted.decode())
 
-    alice.destroy()
-    bob.destroy()
+    # Sessions will be automatically cleaned up when they go out of scope
     sc.deinitialize()
 
 if __name__ == '__main__':
